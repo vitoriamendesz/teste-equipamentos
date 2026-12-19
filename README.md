@@ -45,6 +45,7 @@ cd backend
 ```
 
 A API fica disponível em http://localhost:8080. A tabela é criada automaticamente.
+Na primeira execução, 3 equipamentos de exemplo (um por status) são cadastrados automaticamente.
 
 ### 3. Frontend
 
