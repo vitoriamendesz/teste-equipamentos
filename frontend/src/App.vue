@@ -1,12 +1,13 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import EquipamentoCard from "./components/EquipamentoCard.vue";
-import { listarEquipamentos } from "./services/api";
+import { alterarStatus, listarEquipamentos } from "./services/api";
 
 const equipamentos = ref([]);
 const busca = ref("");
 const carregando = ref(true);
 const erro = ref("");
+const erroAcao = ref("");
 
 function normalizar(texto) {
   return texto
@@ -19,6 +20,19 @@ const equipamentosFiltrados = computed(() => {
   const termo = normalizar(busca.value.trim());
   return equipamentos.value.filter((e) => normalizar(e.nome).includes(termo));
 });
+
+async function aoAlterarStatus(id, novoStatus) {
+  try {
+    const atualizado = await alterarStatus(id, novoStatus);
+    const indice = equipamentos.value.findIndex((e) => e.id === id);
+    if (indice !== -1) {
+      equipamentos.value[indice] = atualizado;
+    }
+    erroAcao.value = "";
+  } catch {
+    erroAcao.value = "Não foi possível alterar o status. Tente novamente.";
+  }
+}
 
 onMounted(async () => {
   try {
@@ -43,6 +57,8 @@ onMounted(async () => {
       placeholder="Buscar equipamento por nome..."
     />
 
+    <p v-if="erroAcao" class="erro">{{ erroAcao }}</p>
+
     <p v-if="carregando">Carregando...</p>
     <p v-else-if="erro" class="erro">{{ erro }}</p>
     <p v-else-if="equipamentosFiltrados.length === 0">
@@ -54,6 +70,7 @@ onMounted(async () => {
         v-for="e in equipamentosFiltrados"
         :key="e.id"
         :equipamento="e"
+        @alterar-status="aoAlterarStatus"
       />
     </section>
   </main>

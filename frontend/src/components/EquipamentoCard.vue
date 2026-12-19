@@ -5,6 +5,8 @@ const props = defineProps({
   equipamento: { type: Object, required: true },
 });
 
+const emit = defineEmits(["alterar-status"]);
+
 const STATUS = {
   OPERACIONAL: { texto: "Operacional", classe: "operacional" },
   MANUTENCAO_NECESSARIA: {
@@ -47,6 +49,18 @@ const dataInstalacao = computed(() => {
     </header>
     <p><strong>Tipo:</strong> {{ tipo }}</p>
     <p><strong>Instalado em:</strong> {{ dataInstalacao }}</p>
+
+    <label class="acao">
+      Alterar status:
+      <select
+        :value="equipamento.status"
+        @change="emit('alterar-status', equipamento.id, $event.target.value)"
+      >
+        <option v-for="(info, chave) in STATUS" :key="chave" :value="chave">
+          {{ info.texto }}
+        </option>
+      </select>
+    </label>
   </article>
 </template>
 
@@ -111,5 +125,20 @@ p {
 .critico .badge {
   background: #dc2626;
   color: #fff;
+}
+
+.acao {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+.acao select {
+  margin-left: 6px;
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
 }
 </style>
