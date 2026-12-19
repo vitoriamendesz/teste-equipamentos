@@ -108,6 +108,7 @@ Os erros seguem o formato `{ "status": 404, "mensagem": "Equipamento não encont
 - **Tratamento de erros centralizado** com `@RestControllerAdvice`.
 - **CORS** liberado para `http://localhost:5173`.
 - **Frontend:** a busca por nome é feita no cliente, em tempo real (sem chamar a API a cada tecla), ignorando maiúsculas e acentos. Cada status tem uma cor: verde (Operacional), amarelo (Manutenção necessária) e vermelho (Crítico).
+- **Alteração de status pela interface:** cada card tem um seletor que chama `PATCH /equipamentos/{id}/status` e atualiza a tela na hora.
 
 ## Testes implementados (`EquipamentoServiceTest`)
 
