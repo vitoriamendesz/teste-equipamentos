@@ -18,6 +18,7 @@ public class Equipamento {
     @Column(nullable = false)
     private TipoEquipamento tipo;
 
+    @Column(nullable = false)
     private LocalDate dataInstalacao;
 
     @Enumerated(EnumType.STRING)
